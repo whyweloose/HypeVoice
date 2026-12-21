@@ -49,7 +49,8 @@ int main(int argc,char **argv){
             }
         }
         double db=10*log10((before+1)/(after+1));
-        cout<<"scenario "<<test<<" echo/error reduction "<<db<<" dB, near gain "<<retained/(nearEnergy+1)<<endl;
+        if(test!=2)cout<<(test?"double talk":"echo only")<<": error reduction "<<db<<" dB"<<endl;
+        if(test)cout<<"near gain "<<retained/(nearEnergy+1)<<endl;
         if(!test)check(db>8);
         if(test)check(retained/nearEnergy>.96);
         if(test==2)check(after<nearEnergy*.001);

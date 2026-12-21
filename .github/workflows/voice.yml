@@ -34,6 +34,6 @@ jobs:
           ctest --test-dir build/core -C Release --output-on-failure
       - name: Compile desktop client
         run: |
-          cmake -S qt -B build/qt -DCMAKE_BUILD_TYPE=Release
+          cmake -S qt -B build/qt -DCMAKE_BUILD_TYPE=Release ${{ runner.os == 'macOS' && '-DCMAKE_OSX_ARCHITECTURES=x86_64' || '' }}
           cmake --build build/qt --config Release --parallel 3
           ctest --test-dir build/qt -C Release --output-on-failure
