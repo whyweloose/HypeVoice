@@ -26,6 +26,8 @@ public class Voice extends Service {
 
     final OkHttpClient client=new OkHttpClient.Builder().pingInterval(12,TimeUnit.SECONDS).build();
     volatile WebSocket socket;
+    volatile Core core;
+    volatile boolean opus;
     WindowManager wm;
     LinearLayout bar;
     WindowManager.LayoutParams pos;
@@ -59,9 +61,9 @@ public class Voice extends Service {
         });
     }
     void open(String pin){
-        standby=false;
+        standby=false;opus=false;
         try {
-            Request req=new Request.Builder().url("wss://"+host+"/voice").header("X-HypeVoice-Platform","android").header("Origin","https://"+host).build();
+            Request req=new Request.Builder().url("wss://"+host+"/voice").header("X-HypeVoice-Codec","opus1").header("X-HypeVoice-Platform","android").header("Origin","https://"+host).build();
             socket=client.newWebSocket(req,new WebSocketListener(){
                 public void onOpen(WebSocket ws,Response response){ws.send(pin);}
                 public void onMessage(WebSocket ws,String text){
@@ -76,6 +78,8 @@ public class Voice extends Service {
                             });
                             return;
                         }
+                        if(ws!=socket || ending)return;
+                        opus="opus1".equals(data.optString("codec"));
                         String name=data.getString("name");
                         if(data.has("token"))getSharedPreferences("players",0).edit()
                             .putString("key:"+host,data.getString("token")).putString("name:"+host,name).apply();
@@ -97,9 +101,12 @@ public class Voice extends Service {
                     }catch(Exception e){fail("Неверный ответ сервера");}
                 }
                 public void onMessage(WebSocket ws,ByteString bytes){
-                    if(ws!=socket||!running||silent||bytes.size()!=677)return;
+                    Core current=core;
+                    if(ws!=socket||!running||silent||current==null)return;
+                    byte[] pcm=current.decode(bytes.toByteArray());
+                    if(pcm==null||current!=core)return;
                     String key=bytes.substring(1,37).utf8();
-                    voices.computeIfAbsent(key,k->new Speech.Jitter()).add(bytes.toByteArray(),SystemClock.elapsedRealtime());
+                    voices.computeIfAbsent(key,k->new Speech.Jitter()).add(pcm,SystemClock.elapsedRealtime());
                 }
                 public void onFailure(WebSocket ws,Throwable t,Response r){reconnect(ws,"Нет связи. Проверьте адрес и HTTPS.");}
                 public void onClosing(WebSocket ws,int code,String reason){
@@ -130,6 +137,7 @@ public class Voice extends Service {
         oldMode=manager.getMode(); oldSpeaker=manager.isSpeakerphoneOn();
         try { configureRoute(); } catch (RuntimeException unavailable) { /* Use the system route. */ }
         int epoch=++generation;
+        core=new Core();
         running=true;
         new Thread(()->capture(epoch),"HypeVoice input").start();
         new Thread(()->play(epoch),"HypeVoice mix").start();
@@ -149,6 +157,8 @@ public class Voice extends Service {
     private void stopAudio(){
         running=false;
         generation++;
+        Core old=core;core=null;
+        if(old!=null)old.close();
         voices.clear();
         hide();
         if(manager!=null){
@@ -189,7 +199,11 @@ public class Voice extends Service {
                 if(offset!=640)continue;
                 offset=0;
                 WebSocket ws=socket;
-                if(epoch==generation && !waiting && !muted && ws!=null && ws.queueSize()<15360)ws.send(ByteString.of(frame));
+                Core current=core;
+                if(epoch==generation && !waiting && !muted && ws!=null && current!=null && ws.queueSize()<15360){
+                    byte[] packet=current.encode(frame,opus);
+                    if(packet!=null && epoch==generation && !muted && ws==socket)ws.send(ByteString.of(packet));
+                }
             }
         }catch(Exception e){if(epoch==generation)fail("Микрофон недоступен");}
         finally{

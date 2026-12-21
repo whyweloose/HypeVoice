@@ -294,7 +294,7 @@ enum DeviceKey {
         SecItemAdd(q as CFDictionary,nil)
     }
 }
-struct Roster: Decodable { let name:String; let near:[String:String]; let token:String?; let waiting:Bool? }
+struct Roster: Decodable { let name:String; let near:[String:String]; let token:String?; let waiting:Bool?; let codec:String? }
 
 final class Voice: NSObject, ObservableObject {
     static let shared = Voice()
@@ -344,6 +344,8 @@ final class Voice: NSObject, ObservableObject {
     private var engine=AVAudioEngine()
     private var nodes=[String:AVAudioPlayerNode]()
     private var pending=[String:Int]()
+    private var core:OpaquePointer?
+    private var opus=false
     private var sending=0
     private let output=AVAudioFormat(standardFormatWithSampleRate:16000,channels:1)!
     func join(_ address:String,_ code:String) {
@@ -363,6 +365,7 @@ final class Voice: NSObject, ObservableObject {
                 guard self.call==id else{return}
                 guard allowed else{self.stop("Разрешите микрофон в настройках");return}
                 var request=URLRequest(url:url)
+                request.setValue("opus1",forHTTPHeaderField:"X-HypeVoice-Codec")
                 request.setValue("https://"+domain,forHTTPHeaderField:"Origin")
                 let ws=URLSession.shared.webSocketTask(with:request)
                 self.socket=ws
@@ -395,6 +398,7 @@ final class Voice: NSObject, ObservableObject {
                     return
                 case .success(.string(let text)):
                     guard let info=try? JSONDecoder().decode(Roster.self,from:Data(text.utf8)) else{self.stop("Ошибка сервера");return}
+                    self.opus=info.codec=="opus1"
                     self.waiting=info.waiting ?? false
                     self.status=self.online ? (self.waiting ? "Вернитесь в Minecraft" : "В эфире · 32 блока") : "Запуск аудио…"
                     if let key=info.token {
@@ -454,13 +458,24 @@ final class Voice: NSObject, ObservableObject {
         }
         let format=input.outputFormat(forBus:0)
         guard format.sampleRate>=16000,format.channelCount>0 else{stop("Нет микрофона");return}
+        guard let sessionCore=hv_create() else {stop("Ошибка аудиокодека");return}
+        core=sessionCore
         let encoder=Encoder(rate:format.sampleRate)
         input.installTap(onBus:0,bufferSize:960,format:format) { [weak self] buffer,_ in
             encoder.consume(buffer) { frame in
                 DispatchQueue.main.async {
                     guard let self,self.call==id,self.online,!self.waiting,!self.muted,self.sending<24,let ws=self.socket else{return}
+                    guard let core=self.core else{return}
+                    var packet=Data(count:640)
+                    let n=frame.withUnsafeBytes { input in
+                        packet.withUnsafeMutableBytes { out in
+                            hv_send(core,input.bindMemory(to:UInt8.self).baseAddress,self.opus ? 1:0,out.bindMemory(to:UInt8.self).baseAddress)
+                        }
+                    }
+                    guard n>0 else{return}
+                    packet.count=Int(n)
                     self.sending+=1
-                    ws.send(.data(frame)) { error in
+                    ws.send(.data(packet)) { error in
                         DispatchQueue.main.async {
                             guard self.call==id else{return}
                             self.sending-=1
@@ -478,7 +493,15 @@ final class Voice: NSObject, ObservableObject {
             status=waiting ? "Привязка активна · Вернитесь в Minecraft" : "В эфире · 32 блока"
         } catch {stop("Запуск аудио · \((error as NSError).code)")}
     }
-    func play(_ data:Data) {
+    func play(_ packet:Data) {
+        guard online,!silent,let core,packet.count<=677 else{return}
+        var data=Data(count:677)
+        let size=packet.withUnsafeBytes { input in
+            data.withUnsafeMutableBytes { out in
+                hv_receive(core,input.bindMemory(to:UInt8.self).baseAddress,Int32(packet.count),out.bindMemory(to:UInt8.self).baseAddress)
+            }
+        }
+        guard size==677 else{return}
         guard online,!silent,data.count==677,let key=String(data:data[1..<37],encoding:.utf8),
               pending[key,default:0]<24,let buf=AVAudioPCMBuffer(pcmFormat:output,frameCapacity:320) else{return}
         if nodes[key]==nil {
@@ -525,6 +548,7 @@ final class Voice: NSObject, ObservableObject {
         }
         nodes.removeAll()
         pending.removeAll()
+        hv_destroy(core);core=nil;opus=false
         sending=0
         engine=AVAudioEngine()
         online=false

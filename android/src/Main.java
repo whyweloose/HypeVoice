@@ -97,7 +97,7 @@ public class Main extends Activity {
         scroll.addView(body); setContentView(scroll);
         domain=getPreferences(0).getString("host",fallback);
         if(domain.isEmpty())domain=fallback;
-        label("HypeVoice   ·   1.5.3",27);
+        label("HypeVoice   ·   2.0 β1",27);
         server=label("",15);server.setTextColor(0xff2788ff);
         server.setOnClickListener(v->{if(Voice.live==null)configure();});
         status=label("",16);style(status,surface);status.setMinHeight(dp(52));status.setGravity(Gravity.CENTER_VERTICAL);
