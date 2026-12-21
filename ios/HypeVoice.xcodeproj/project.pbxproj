@@ -1,0 +1,436 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 54;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1993DBF913B107B4886E2030 /* VoiceActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3B2279AFF26831AEE77AA3B /* VoiceActions.swift */; };
+		360C7CAEC7F72040072F42FA /* Panel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E722C47D2CEDC2BBED999A5 /* Panel.swift */; };
+		3F899DC2327E5E752017E314 /* VoiceActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3B2279AFF26831AEE77AA3B /* VoiceActions.swift */; };
+		8C3E466EC08B8273ED776619 /* VoicePanel.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E161FBA0C10C081B5B2F5339 /* VoicePanel.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		8C72527709010C2C94BBA758 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 79B55C55DB7D791E604BD0D7 /* Assets.xcassets */; };
+		A38743F711226274BFC8A64D /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 319E7B7503F01E5AE0B25511 /* App.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		597729009FF98407E2D75830 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A4B7BEA6C1FDB0567718100A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1CFAFAB6A8FFB853762B2264;
+			remoteInfo = VoicePanel;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		199A279CCF4514E172EEFF1C /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				8C3E466EC08B8273ED776619 /* VoicePanel.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		319E7B7503F01E5AE0B25511 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+		6E722C47D2CEDC2BBED999A5 /* Panel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Panel.swift; sourceTree = "<group>"; };
+		79B55C55DB7D791E604BD0D7 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		7CAE6D88B304F3DB7986D96C /* HypeVoice.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = HypeVoice.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D3B2279AFF26831AEE77AA3B /* VoiceActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceActions.swift; sourceTree = "<group>"; };
+		E161FBA0C10C081B5B2F5339 /* VoicePanel.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = VoicePanel.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		1697BDD23417647483C45455 /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				6E722C47D2CEDC2BBED999A5 /* Panel.swift */,
+			);
+			path = Widget;
+			sourceTree = "<group>";
+		};
+		9BF9AEC32CB807A2A726997E = {
+			isa = PBXGroup;
+			children = (
+				AB51A05EA7E12D36AB01868B /* Shared */,
+				DFB62B605978FDC73721BDD4 /* Sources */,
+				1697BDD23417647483C45455 /* Widget */,
+				9E1EA77EEE83E1826B5B6BDF /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		9E1EA77EEE83E1826B5B6BDF /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				7CAE6D88B304F3DB7986D96C /* HypeVoice.app */,
+				E161FBA0C10C081B5B2F5339 /* VoicePanel.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		AB51A05EA7E12D36AB01868B /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				D3B2279AFF26831AEE77AA3B /* VoiceActions.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		DFB62B605978FDC73721BDD4 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				319E7B7503F01E5AE0B25511 /* App.swift */,
+				79B55C55DB7D791E604BD0D7 /* Assets.xcassets */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1CFAFAB6A8FFB853762B2264 /* VoicePanel */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F71DFC74E07B855FF31C1CD4 /* Build configuration list for PBXNativeTarget "VoicePanel" */;
+			buildPhases = (
+				A5AC245191094A065AE47F4A /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = VoicePanel;
+			productName = VoicePanel;
+			productReference = E161FBA0C10C081B5B2F5339 /* VoicePanel.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		D22C83CC4E2711F4404DD0DB /* HypeVoice */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9FE496515971CE6CF07ADF3A /* Build configuration list for PBXNativeTarget "HypeVoice" */;
+			buildPhases = (
+				3EA3F742737265C6A46C378E /* Sources */,
+				331103AA0C4465A879DA46AA /* Resources */,
+				199A279CCF4514E172EEFF1C /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C3E3AC64D736A060A25A6853 /* PBXTargetDependency */,
+			);
+			name = HypeVoice;
+			productName = HypeVoice;
+			productReference = 7CAE6D88B304F3DB7986D96C /* HypeVoice.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A4B7BEA6C1FDB0567718100A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					1CFAFAB6A8FFB853762B2264 = {
+						ProvisioningStyle = Automatic;
+					};
+					D22C83CC4E2711F4404DD0DB = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = D14EE23FDFB339DA465B04C2 /* Build configuration list for PBXProject "HypeVoice" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 9BF9AEC32CB807A2A726997E;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D22C83CC4E2711F4404DD0DB /* HypeVoice */,
+				1CFAFAB6A8FFB853762B2264 /* VoicePanel */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		331103AA0C4465A879DA46AA /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8C72527709010C2C94BBA758 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		3EA3F742737265C6A46C378E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A38743F711226274BFC8A64D /* App.swift in Sources */,
+				3F899DC2327E5E752017E314 /* VoiceActions.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A5AC245191094A065AE47F4A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				360C7CAEC7F72040072F42FA /* Panel.swift in Sources */,
+				1993DBF913B107B4886E2030 /* VoiceActions.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		C3E3AC64D736A060A25A6853 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1CFAFAB6A8FFB853762B2264 /* VoicePanel */;
+			targetProxy = 597729009FF98407E2D75830 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		09219258D079152B125DCBD3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = WidgetInfo.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.hypego.voicechat.panel;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) VOICE_WIDGET";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		7AE9D014F9B74BE38D6EF4CF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.hypego.voicechat;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		9DFD731756E71023F6E32368 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		B491DA472DAAD2B7B4DAFD90 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.hypego.voicechat;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		D47EF760D5446AB730A4F29E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = WidgetInfo.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.hypego.voicechat.panel;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) VOICE_WIDGET";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		D780D3C6A812673CCAE0319A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		9FE496515971CE6CF07ADF3A /* Build configuration list for PBXNativeTarget "HypeVoice" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B491DA472DAAD2B7B4DAFD90 /* Debug */,
+				7AE9D014F9B74BE38D6EF4CF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D14EE23FDFB339DA465B04C2 /* Build configuration list for PBXProject "HypeVoice" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D780D3C6A812673CCAE0319A /* Debug */,
+				9DFD731756E71023F6E32368 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F71DFC74E07B855FF31C1CD4 /* Build configuration list for PBXNativeTarget "VoicePanel" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D47EF760D5446AB730A4F29E /* Debug */,
+				09219258D079152B125DCBD3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A4B7BEA6C1FDB0567718100A /* Project object */;
+}

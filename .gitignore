@@ -1,0 +1,10 @@
+release/
+dist/
+build/
+*.mobileprovision
+*.jks
+*.keystore
+*.p12
+xcuserdata/
+.DS_Store
+node_modules/

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#087aff"><title>HypeVoice</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' wss://voice.hypego.dev; object-src 'none'; base-uri 'none'">
+<link rel="stylesheet" href="style.css"></head>
+<body><nav><strong><img src="512.png" width="38" height="38">HypeVoice</strong><button class="active"><svg viewBox="0 0 24 24"><path d="M2 10v4m5-9v14m5-17v20m5-17v14m5-9v4"/></svg>Голосовой чат</button>
+<button><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 6 0 0 1 14 0v2M16 4a4 4 0 0 1 0 8m2 2q4 1 4 7"/></svg>Игроки рядом</button>
+<button><svg viewBox="0 0 24 24"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg>Настройки</button><footer>HypeGO<br><small>voice.hypego.dev</small></footer></nav><main><button id="help" aria-label="Как подключиться">?</button>
+<section><h1>Голосовой чат</h1>
+<div class="hero"><span id="status">Не подключено</span>
+<div class="orb"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6"/></svg></div>
+<b>HypeGO</b><small>Радиус слышимости · 32 блока</small></div>
+<form><label for="code">Привязка игрока</label><p>Введите <b>/voice</b> в чате Minecraft и укажите полученный код.</p>
+<div class="pair"><input id="code" inputmode="numeric" autocomplete="one-time-code" placeholder="00000" pattern="[0-9]{5}" maxlength="5" required>
+<button class="primary">Подключиться</button></div></form>
+<article hidden id="controls"><h2 id="nick"></h2><button id="mic"></button><button id="sound"></button><button id="leave">Отключиться</button></article>
+<p role="alert" id="error"></p></section>
+<section hidden><h1>Игроки рядом</h1><article id="people"></article><p>Здесь видны участники голосового чата в вашем мире на расстоянии до 32 блоков.</p></section>
+<section hidden><h1>Настройки</h1><article>
+<label>Громкость <output>100%</output></label><input type="range" min="0" max="100" value="100" id="volume">
+<label>Оформление <select id="theme"><option value="normal">Системное</option><option value="light">Светлое</option><option value="dark">Тёмное</option></select></label>
+<label>Подключаться без звука микрофона <input type="checkbox" id="muted"></label></article>
+<article id="account"><label>Игрок <span id="player"></span></label><button id="forget">Забыть игрока</button></article><p>HypeVoice 1.5.3 · Аудио передаётся через сервер HypeGO. Используйте наушники для уменьшения эха.</p></section>
+</main>
+
+<dialog><h2>Как подключиться</h2><ol><li>Зайдите на HypeGO и авторизуйтесь.</li><li>Отправьте команду <b>/voice</b> в игровой чат.</li><li>Введите пять цифр в течение двух минут и разрешите доступ к микрофону.</li></ol><p>Код одноразовый. При доступном защищённом хранилище привязка сохраняется на 30 дней.</p><button class="primary">Понятно</button></dialog>
+<script src="app.js"></script></body></html>

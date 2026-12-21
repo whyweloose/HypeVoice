@@ -1,0 +1,8 @@
+{
+  "name":"hypevoice",
+  "productName":"HypeVoice",
+  "version":"1.5.3",
+  "main":"main.js",
+  "scripts":{"start":"electron ."},
+  "devDependencies":{"electron":"45.8.2"}
+}
