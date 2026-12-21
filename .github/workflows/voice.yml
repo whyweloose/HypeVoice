@@ -32,6 +32,9 @@ jobs:
           cmake -S core -B build/core -DCMAKE_BUILD_TYPE=Release
           cmake --build build/core --config Release --parallel 3
           ctest --test-dir build/core -C Release --output-on-failure
+      - name: Android JNI and playback tests on host JVM
+        if: runner.os == 'Linux'
+        run: bash android/tests/run.sh
       - name: Compile desktop client
         run: |
           cmake -S qt -B build/qt -DCMAKE_BUILD_TYPE=Release ${{ runner.os == 'macOS' && '-DCMAKE_OSX_ARCHITECTURES=x86_64' || '' }}

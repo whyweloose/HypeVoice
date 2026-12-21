@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		1993DBF913B107B4886E2030 /* VoiceActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3B2279AFF26831AEE77AA3B /* VoiceActions.swift */; };
 		360C7CAEC7F72040072F42FA /* Panel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E722C47D2CEDC2BBED999A5 /* Panel.swift */; };
+		3B214D66B902549F1781A7E6 /* OPUS-LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = F1354D42203BCA39D03B98B4 /* OPUS-LICENSE */; };
 		3F899DC2327E5E752017E314 /* VoiceActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3B2279AFF26831AEE77AA3B /* VoiceActions.swift */; };
 		8C3E466EC08B8273ED776619 /* VoicePanel.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E161FBA0C10C081B5B2F5339 /* VoicePanel.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		8C72527709010C2C94BBA758 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 79B55C55DB7D791E604BD0D7 /* Assets.xcassets */; };
@@ -182,6 +183,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				8C72527709010C2C94BBA758 /* Assets.xcassets in Resources */,
+				3B214D66B902549F1781A7E6 /* OPUS-LICENSE in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -4,7 +4,11 @@ targets:
     type: application
     platform: iOS
     deploymentTarget: "16.0"
-    sources: [Sources, Shared, ../core/OPUS-LICENSE]
+    sources:
+      - Sources
+      - Shared
+      - path: ../core/OPUS-LICENSE
+        buildPhase: resources
     preBuildScripts:
       - name: Build voice core
         script: |
