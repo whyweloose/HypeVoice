@@ -1,0 +1,39 @@
+name: Voice core and Qt
+on:
+  push:
+    branches: [feature/voice-core, main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, windows-2022, macos-15]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Qt on Linux
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qtbase5-dev qtmultimedia5-dev libqt5websockets5-dev
+      - name: Qt on Windows and macOS
+        if: runner.os != 'Linux'
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '5.15.2'
+          cache: true
+      - name: Build and test audio
+        run: |
+          cmake -S core -B build/core -DCMAKE_BUILD_TYPE=Release
+          cmake --build build/core --config Release --parallel 3
+          ctest --test-dir build/core -C Release --output-on-failure
+      - name: Compile desktop client
+        run: |
+          cmake -S qt -B build/qt -DCMAKE_BUILD_TYPE=Release
+          cmake --build build/qt --config Release --parallel 3
+          ctest --test-dir build/qt -C Release --output-on-failure

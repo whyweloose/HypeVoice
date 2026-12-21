@@ -1,0 +1,5 @@
+<RCC><qresource prefix="/">
+<file alias="icon.png">../desktop/512.png</file>
+<file alias="land.png">../desktop/land.png</file>
+<file alias="opus.txt">../core/OPUS-LICENSE</file>
+</qresource></RCC>

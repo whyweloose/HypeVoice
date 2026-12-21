@@ -84,10 +84,13 @@ public class Voice extends Service {
                         if(data.has("token"))getSharedPreferences("players",0).edit()
                             .putString("key:"+host,data.getString("token")).putString("name:"+host,name).apply();
                         JSONObject peers=data.getJSONObject("near");
+                        JSONObject pan=data.optJSONObject("pan");
                         List<String> names=new ArrayList<>();
                         Set<String> ids=new HashSet<>();
                         for(Iterator<String> it=peers.keys();it.hasNext();){
                             String key=it.next();ids.add(key);names.add(peers.getString(key));
+                            voices.computeIfAbsent(key,k->new Speech.Jitter()).pan=pan==null?0:
+                                (float)Math.max(-1,Math.min(1,pan.optDouble(key,0)));
                         }
                         voices.keySet().retainAll(ids);
                         ui.post(()->{
@@ -216,25 +219,37 @@ public class Voice extends Service {
         android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_AUDIO);
         AudioTrack track=null;
         try{
+            int channels=AudioFormat.CHANNEL_OUT_STEREO;
+            int min=AudioTrack.getMinBufferSize(16000,channels,AudioFormat.ENCODING_PCM_16BIT);
+            boolean stereo=min>0;
+            if(!stereo){
+                channels=AudioFormat.CHANNEL_OUT_MONO;
+                min=AudioTrack.getMinBufferSize(16000,channels,AudioFormat.ENCODING_PCM_16BIT);
+            }
             track=new AudioTrack.Builder().setAudioAttributes(new AudioAttributes.Builder()
                 .setUsage(AudioAttributes.USAGE_VOICE_COMMUNICATION).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
-                .setAudioFormat(new AudioFormat.Builder().setSampleRate(16000).setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+                .setAudioFormat(new AudioFormat.Builder().setSampleRate(16000).setChannelMask(channels)
                 .setEncoding(AudioFormat.ENCODING_PCM_16BIT).build())
-                .setBufferSizeInBytes(Math.max(2560,AudioTrack.getMinBufferSize(16000,4,2))).build();
+                .setBufferSizeInBytes(Math.max(stereo?5120:2560,min)).build();
             track.play();
-            short[] pcm=new short[320];
-            int[] mix=new int[320];
+            short[] pcm=new short[stereo?640:320];
+            int[] mix=new int[pcm.length];
             while(epoch==generation && running){
                 Arrays.fill(mix,0);
                 for(Speech.Jitter q:voices.values()){
                     byte[] data=q.next();
                     if(data==null)continue;
+                    float pan=q.pan;
+                    float left=(float)Math.sqrt(1-Math.max(0,pan));
+                    float right=(float)Math.sqrt(1+Math.min(0,pan));
                     for(int i=0;i<320;i++){
                         int j=37+i*2;
-                        mix[i]+=((data[j]&255)|(data[j+1]<<8))*(data[0]&255)/255;
+                        int sample=((data[j]&255)|(data[j+1]<<8))*(data[0]&255)/255;
+                        if(stereo){mix[i*2]+=(int)(sample*left);mix[i*2+1]+=(int)(sample*right);}
+                        else mix[i]+=sample;
                     }
                 }
-                for(int i=0;i<320;i++){
+                for(int i=0;i<pcm.length;i++){
                     int v=silent?0:mix[i];
                     pcm[i]=(short)(Math.abs(v)<24576?v:Math.copySign(24576+8191*Math.tanh((Math.abs(v)-24576)/8191.),v));
                 }

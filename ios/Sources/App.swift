@@ -294,7 +294,7 @@ enum DeviceKey {
         SecItemAdd(q as CFDictionary,nil)
     }
 }
-struct Roster: Decodable { let name:String; let near:[String:String]; let token:String?; let waiting:Bool?; let codec:String? }
+struct Roster: Decodable { let name:String; let near:[String:String]; let token:String?; let waiting:Bool?; let codec:String?; let pan:[String:Float]? }
 
 final class Voice: NSObject, ObservableObject {
     static let shared = Voice()
@@ -343,6 +343,7 @@ final class Voice: NSObject, ObservableObject {
     private var socket:URLSessionWebSocketTask?
     private var engine=AVAudioEngine()
     private var nodes=[String:AVAudioPlayerNode]()
+    private var panning=[String:Float]()
     private var pending=[String:Int]()
     private var core:OpaquePointer?
     private var opus=false
@@ -406,6 +407,8 @@ final class Voice: NSObject, ObservableObject {
                         UserDefaults.standard.set(info.name,forKey:"nick:"+self.domainName)
                     }
                     self.people=info.near.values.sorted()
+                    self.panning=info.pan ?? [:]
+                    for (key,node) in self.nodes {node.pan=max(-1,min(1,self.panning[key] ?? 0))}
                     for key in Array(self.nodes.keys) where info.near[key]==nil {
                         if let node=self.nodes.removeValue(forKey:key) {node.stop();self.engine.detach(node)}
                         self.pending[key]=nil
@@ -508,6 +511,7 @@ final class Voice: NSObject, ObservableObject {
             let node=AVAudioPlayerNode()
             engine.attach(node)
             engine.connect(node,to:engine.mainMixerNode,format:output)
+            node.pan=max(-1,min(1,panning[key] ?? 0))
             nodes[key]=node
         }
         guard let node=nodes[key] else{return}
@@ -547,6 +551,7 @@ final class Voice: NSObject, ObservableObject {
             directAudio=false
         }
         nodes.removeAll()
+        panning.removeAll()
         pending.removeAll()
         hv_destroy(core);core=nil;opus=false
         sending=0
